@@ -1,0 +1,79 @@
+
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow border-0 p-4" style="width: 100%; max-width: 420px;">
+    <div class="card-body">
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">Aluguel de Carros</h2>
+        <p class="text-secondary">Acesse sua conta</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        @if (mensagemErro) {
+          <div class="alert alert-danger" role="alert">
+          {{ mensagemErro }}
+          </div>
+}
+        <div class="mb-3">
+          <label for="email" class="form-label">E-mail</label>
+
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            formControlName="email"
+            placeholder="Digite seu e-mail"
+            [class.is-invalid]="loginForm.controls.email.invalid && loginForm.controls.email.touched"
+          />
+
+          @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
+            <div class="invalid-feedback">
+              O e-mail é obrigatório.
+            </div>
+          }
+
+          @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('email')) {
+            <div class="invalid-feedback">
+              Informe um e-mail válido.
+            </div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label for="senha" class="form-label">Senha</label>
+
+          <input
+            type="password"
+            class="form-control"
+            id="senha"
+            formControlName="senha"
+            placeholder="Digite sua senha"
+            [class.is-invalid]="loginForm.controls.senha.invalid && loginForm.controls.senha.touched"
+          />
+
+          @if (loginForm.controls.senha.touched && loginForm.controls.senha.hasError('required')) {
+            <div class="invalid-feedback">
+              A senha é obrigatória.
+            </div>
+          }
+
+          @if (loginForm.controls.senha.touched && loginForm.controls.senha.hasError('minlength')) {
+            <div class="invalid-feedback">
+              A senha deve ter pelo menos 6 caracteres.
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Entrar
+        </button>
+
+      </form>
+
+      <p class="text-center text-secondary small mt-4 mb-0">
+        Sistema de Aluguel de Carros
+      </p>
+
+    </div>
+  </div>
+</div>
