@@ -1,7 +1,7 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+import { TokenStorage } from './token-storage';
 
 export interface LoginRequest {
   email: string;
@@ -21,12 +21,19 @@ export class Auth {
 
   private readonly apiUrl = 'http://localhost:8080/api/auth';
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private tokenStorage: TokenStorage
+  ) {}
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(
       `${this.apiUrl}/login`,
       request
+    ).pipe(
+      tap(response => {
+        this.tokenStorage.salvarToken(response.token);
+      })
     );
   }
 }
