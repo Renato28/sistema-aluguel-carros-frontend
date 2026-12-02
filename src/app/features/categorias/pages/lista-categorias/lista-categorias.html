@@ -1,0 +1,72 @@
+<div class="container py-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">Categorias de veículos</h2>
+      <p class="text-muted mb-0">
+        Consulte as categorias cadastradas no sistema.
+      </p>
+    </div>
+  </div>
+
+  @if (carregando) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Carregando...</span>
+      </div>
+      <p class="mt-2 text-muted">Carregando categorias...</p>
+    </div>
+  }
+
+  @if (erro) {
+    <div class="alert alert-danger" role="alert">
+      {{ erro }}
+    </div>
+  }
+
+  @if (!carregando && !erro) {
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        @if (categorias.length > 0) {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (categoria of categorias; track categoria.id) {
+                  <tr>
+                    <td>{{ categoria.id }}</td>
+                    <td>{{ categoria.nome }}</td>
+                    <td>{{ categoria.descricao || 'Sem descrição' }}</td>
+                    <td>
+                      @if (categoria.ativa) {
+                        <span class="badge text-bg-success">Ativa</span>
+                      } @else {
+                        <span class="badge text-bg-secondary">Inativa</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="text-center py-5">
+            <p class="text-muted mb-0">
+              Nenhuma categoria cadastrada.
+            </p>
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+</div>

@@ -1,12 +1,13 @@
-import { TestBed } from '@angular/core/testing';
-import { TokeStorage } from './toke-storage';
 
-describe('TokeStorage', () => {
-  let service: TokeStorage;
+import { TestBed } from '@angular/core/testing';
+import { TokenStorage } from './token-storage';
+
+describe('TokenStorage', () => {
+  let service: TokenStorage;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(TokeStorage);
+    service = TestBed.inject(TokenStorage);
   });
 
   it('should be created', () => {
