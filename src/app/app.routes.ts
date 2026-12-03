@@ -1,6 +1,8 @@
+
 import { Routes } from '@angular/router';
 import { Login } from './features/auth/pages/login/login';
 import { ListaCategorias } from './features/categorias/pages/lista-categorias/lista-categorias';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -9,6 +11,7 @@ export const routes: Routes = [
   },
   {
     path: 'categorias',
-    component: ListaCategorias
+    component: ListaCategorias,
+    canActivate: [authGuard]
   }
 ];
