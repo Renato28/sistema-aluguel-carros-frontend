@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { TokenStorage } from './token-storage';
+import { Router } from '@angular/router';
 
 export interface LoginRequest {
   email: string;
@@ -23,7 +24,8 @@ export class Auth {
 
   constructor(
     private http: HttpClient,
-    private tokenStorage: TokenStorage
+    private tokenStorage: TokenStorage,
+    private router: Router
   ) {}
 
   login(request: LoginRequest): Observable<LoginResponse> {
@@ -35,5 +37,10 @@ export class Auth {
         this.tokenStorage.salvarToken(response.token);
       })
     );
+  }
+
+  logout(): void {
+    this.tokenStorage.removerToken();
+    this.router.navigate(['/']);
   }
 }
