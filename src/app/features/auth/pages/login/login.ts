@@ -7,6 +7,7 @@ import {
   Validators
 } from '@angular/forms';
 import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -18,6 +19,7 @@ import { Auth } from '../../services/auth';
 export class Login {
 
   private readonly authService = inject(Auth);
+  private readonly router = inject(Router);
 
   mensagemErro = '';
 
@@ -44,9 +46,9 @@ export class Login {
       email: this.loginForm.controls.email.value!,
       senha: this.loginForm.controls.senha.value!
     }).subscribe({
-      next: (response) => {
-        console.log('Login realizado com sucesso!', response);
-      },
+      next: () => {
+  this.router.navigate(['/categorias']);
+},
       error: (error) => {
         console.error('Erro ao realizar login:', error);
         this.mensagemErro = 'E-mail ou senha inválidos.';

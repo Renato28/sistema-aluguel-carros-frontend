@@ -1,6 +1,6 @@
 export interface Categoria {
   id: number;
   nome: string;
-  descricao: string;
+  descricao: string | null;
   ativa: boolean;
 }

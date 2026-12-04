@@ -1,13 +1,75 @@
+
 <div class="container py-5">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h2 class="mb-1">Categorias de veículos</h2>
-      <p class="text-muted mb-0">
-        Consulte as categorias cadastradas no sistema.
-      </p>
+  <div>
+    <h2 class="mb-1">Categorias de veículos</h2>
+    <p class="text-muted mb-0">
+      Consulte as categorias cadastradas no sistema.
+    </p>
+  </div>
+
+<button
+    class="btn btn-primary"
+    type="button"
+    (click)="mostrarFormulario = !mostrarFormulario">
+    {{ mostrarFormulario ? 'Cancelar' : 'Nova categoria' }}
+</button>
+</div>
+
+@if (mensagemSucesso) {
+  <div class="alert alert-success" role="alert">
+    {{ mensagemSucesso }}
+  </div>
+}
+
+@if (mostrarFormulario) {
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Cadastrar categoria</h5>
+
+      <form #formCategoria="ngForm" (ngSubmit)="cadastrar(formCategoria)">
+        @if (erroFormulario) {
+          <div class="alert alert-danger" role="alert">
+              {{ erroFormulario }}
+          </div>
+        }
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            class="form-control"
+            [(ngModel)]="nome"
+            required
+            maxlength="100"
+            placeholder="Digite o nome da categoria">
+        </div>
+
+        <div class="mb-3">
+          <label for="descricao" class="form-label">Descrição</label>
+          <textarea
+            id="descricao"
+            name="descricao"
+            class="form-control"
+            [(ngModel)]="descricao"
+            rows="3"
+            maxlength="255"
+            placeholder="Digite a descrição da categoria">
+        </textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-success"
+          [disabled]="salvando || formCategoria.invalid">
+          {{ salvando ? 'Cadastrando...' : 'Cadastrar' }}
+        </button>
+      </form>
     </div>
   </div>
+}
 
   @if (carregando) {
     <div class="text-center py-5">
