@@ -29,7 +29,11 @@ export class Auth {
   ) {}
 
   login(request: LoginRequest): Observable<LoginResponse> {
+
+    this.tokenStorage.removerToken();
+
     return this.http.post<LoginResponse>(
+
       `${this.apiUrl}/login`,
       request
     ).pipe(
