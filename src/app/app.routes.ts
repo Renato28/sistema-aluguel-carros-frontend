@@ -3,6 +3,8 @@ import { Routes } from '@angular/router';
 import { Login } from './features/auth/pages/login/login';
 import { ListaCategorias } from './features/categorias/pages/lista-categorias/lista-categorias';
 import { authGuard } from './core/guards/auth-guard';
+import { CadastroVeiculo } from './features/veiculos/pages/cadastro-veiculo/cadastro-veiculo';
+import { ListaVeiculos } from './features/veiculos/pages/lista-veiculos/lista-veiculos';
 
 export const routes: Routes = [
   {
@@ -13,5 +15,15 @@ export const routes: Routes = [
     path: 'categorias',
     component: ListaCategorias,
     canActivate: [authGuard]
-  }
+  },
+  {
+    path: 'veiculos/novo',
+    component: CadastroVeiculo,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'veiculos',
+    component: ListaVeiculos,
+    canActivate: [authGuard]
+  },
 ];

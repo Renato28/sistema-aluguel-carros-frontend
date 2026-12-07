@@ -6,6 +6,7 @@ import { ListaVeiculos } from './lista-veiculos';
 import { VeiculoService } from '../../services/veiculo';
 import { Autorizacao } from '../../../auth/services/autorizacao';
 import { Veiculo } from '../../models/veiculo';
+import { provideRouter } from '@angular/router';
 
 describe('ListaVeiculos', () => {
   let component: ListaVeiculos;
@@ -45,6 +46,7 @@ describe('ListaVeiculos', () => {
     await TestBed.configureTestingModule({
       imports: [ListaVeiculos],
       providers: [
+        provideRouter([]),
         {
           provide: VeiculoService,
           useValue: veiculoServiceMock

@@ -11,10 +11,11 @@ import { Autorizacao } from '../../../auth/services/autorizacao';
 import { HttpErrorResponse } from '@angular/common/http';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
+import { RouterLink } from '@angular/router';
 registerLocaleData(localePt, 'pt-BR');
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   selector: 'app-lista-veiculos',
   styleUrl: './lista-veiculos.scss',
   templateUrl: './lista-veiculos.html',
