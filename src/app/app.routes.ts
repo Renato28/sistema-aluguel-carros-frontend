@@ -5,6 +5,7 @@ import { ListaCategorias } from './features/categorias/pages/lista-categorias/li
 import { authGuard } from './core/guards/auth-guard';
 import { CadastroVeiculo } from './features/veiculos/pages/cadastro-veiculo/cadastro-veiculo';
 import { ListaVeiculos } from './features/veiculos/pages/lista-veiculos/lista-veiculos';
+import { EdicaoVeiculo } from './features/veiculos/pages/edicao-veiculo/edicao-veiculo';
 
 export const routes: Routes = [
   {
@@ -19,6 +20,11 @@ export const routes: Routes = [
   {
     path: 'veiculos/novo',
     component: CadastroVeiculo,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'veiculos/editar/:id',
+    component: EdicaoVeiculo,
     canActivate: [authGuard]
   },
   {

@@ -43,6 +43,7 @@
               <th>Quilometragem</th>
               <th>Valor da diária</th>
               <th>Status</th>
+              <th class="text-center">Ações</th>
             </tr>
           </thead>
 
@@ -57,6 +58,15 @@
                 <td>{{ veiculo.quilometragem }} km</td>
                 <td>{{ veiculo.valorDiaria | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
                 <td>{{ veiculo.status }}</td>
+                <td class="text-center">
+                  @if (podeGerenciarVeiculos()) {
+                   <button
+                     class="btn btn-sm btn-warning"
+                     [routerLink]="['/veiculos/editar', veiculo.id]">
+                     Editar
+                   </button>
+                 }
+                </td>
               </tr>
             }
           </tbody>

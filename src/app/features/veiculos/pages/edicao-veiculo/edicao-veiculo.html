@@ -1,0 +1,152 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Editar veículo</h2>
+
+  @if (carregando || carregandoCategorias) {
+    <div class="alert alert-info">
+      Carregando dados do veículo...
+    </div>
+  }
+
+  @if (erro) {
+    <div class="alert alert-danger">
+      {{ erro }}
+    </div>
+  }
+
+  @if (sucesso) {
+    <div class="alert alert-success">
+      {{ sucesso }}
+    </div>
+  }
+
+  @if (!carregando && !carregandoCategorias && formulario) {
+    <form [formGroup]="formulario" (ngSubmit)="atualizar()">
+
+      <div class="mb-3">
+        <label for="categoriaId" class="form-label">Categoria</label>
+        <select
+          id="categoriaId"
+          class="form-select"
+          formControlName="categoriaId"
+          [class.is-invalid]="campoInvalido('categoriaId')">
+
+          <option value="">Selecione uma categoria</option>
+
+          @for (categoria of categorias; track categoria.id) {
+            <option [value]="categoria.id">
+              {{ categoria.nome }}
+            </option>
+          }
+        </select>
+
+        @if (campoInvalido('categoriaId')) {
+          <div class="invalid-feedback">
+            Selecione uma categoria.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="marca" class="form-label">Marca</label>
+        <input
+          id="marca"
+          type="text"
+          class="form-control"
+          formControlName="marca"
+          [class.is-invalid]="campoInvalido('marca')">
+
+        @if (campoInvalido('marca')) {
+          <div class="invalid-feedback">
+            Informe a marca do veículo.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="modelo" class="form-label">Modelo</label>
+        <input
+          id="modelo"
+          type="text"
+          class="form-control"
+          formControlName="modelo"
+          [class.is-invalid]="campoInvalido('modelo')">
+
+        @if (campoInvalido('modelo')) {
+          <div class="invalid-feedback">
+            Informe o modelo do veículo.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="anoFabricacao" class="form-label">Ano de fabricação</label>
+        <input
+          id="anoFabricacao"
+          type="number"
+          class="form-control"
+          formControlName="anoFabricacao"
+          [class.is-invalid]="campoInvalido('anoFabricacao')">
+      </div>
+
+      <div class="mb-3">
+        <label for="placa" class="form-label">Placa</label>
+        <input
+          id="placa"
+          type="text"
+          class="form-control"
+          formControlName="placa"
+          [class.is-invalid]="campoInvalido('placa')">
+      </div>
+
+      <div class="mb-3">
+        <label for="cor" class="form-label">Cor</label>
+        <input
+          id="cor"
+          type="text"
+          class="form-control"
+          formControlName="cor">
+      </div>
+
+      <div class="mb-3">
+        <label for="quilometragem" class="form-label">Quilometragem</label>
+        <input
+          id="quilometragem"
+          type="number"
+          class="form-control"
+          formControlName="quilometragem"
+          [class.is-invalid]="campoInvalido('quilometragem')">
+      </div>
+
+      <div class="mb-3">
+        <label for="valorDiaria" class="form-label">Valor da diária</label>
+        <input
+          id="valorDiaria"
+          type="number"
+          step="0.01"
+          class="form-control"
+          formControlName="valorDiaria"
+          [class.is-invalid]="campoInvalido('valorDiaria')">
+      </div>
+
+      <div class="d-flex gap-2 mb-4">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="atualizando || formulario.invalid">
+          {{ atualizando ? 'Atualizando...' : 'Atualizar veículo' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancelar()"
+          [disabled]="atualizando">
+          Cancelar
+        </button>
+      </div>
+
+    </form>
+  }
+
+</div>
