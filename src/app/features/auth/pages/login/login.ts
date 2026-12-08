@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -20,6 +20,7 @@ export class Login {
 
   private readonly authService = inject(Auth);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   mensagemErro = '';
 
@@ -41,17 +42,17 @@ export class Login {
     }
 
     this.mensagemErro = '';
-
     this.authService.login({
       email: this.loginForm.controls.email.value!,
       senha: this.loginForm.controls.senha.value!
     }).subscribe({
-      next: () => {
-  this.router.navigate(['/categorias']);
-},
+    next: () => {
+     this.router.navigate(['/categorias']);
+    },
       error: (error) => {
         console.error('Erro ao realizar login:', error);
         this.mensagemErro = 'E-mail ou senha inválidos.';
+        this.cdr.markForCheck();
       }
     });
   }

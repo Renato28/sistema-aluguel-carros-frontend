@@ -11,9 +11,9 @@
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
         @if (mensagemErro) {
           <div class="alert alert-danger" role="alert">
-          {{ mensagemErro }}
+            {{ mensagemErro }}
           </div>
-}
+        }
         <div class="mb-3">
           <label for="email" class="form-label">E-mail</label>
 
