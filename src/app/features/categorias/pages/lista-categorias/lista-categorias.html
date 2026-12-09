@@ -12,7 +12,7 @@
 <button
     class="btn btn-primary"
     type="button"
-    (click)="mostrarFormulario = !mostrarFormulario">
+    (click)="mostrarFormulario = !mostrarFormulario; erroFormulario = ''; mensagemSucesso = ''">
     {{ mostrarFormulario ? 'Cancelar' : 'Nova categoria' }}
 </button>
 </div>
