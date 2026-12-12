@@ -1,0 +1,104 @@
+
+<div class="auth-container">
+  <section class="brand-panel">
+    <div class="brand-content">
+      <h1>LOCADORA NÓBREGA</h1>
+      <span class="brand-line"></span>
+
+      <h2>Não perca o acesso à sua conta.</h2>
+
+      <p>
+        Vamos ajudar você a recuperar sua senha e voltar a aproveitar
+        nossos serviços.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit-item">
+          <span class="benefit-icon">✓</span>
+          <span>Processo simples e seguro</span>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon">✓</span>
+          <span>Link de recuperação enviado por e-mail</span>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon">✓</span>
+          <span>Recupere seu acesso rapidamente</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="form-content">
+      <div class="form-heading">
+        <h2>Recuperar senha</h2>
+        <p>Informe seu e-mail para receber as instruções de recuperação.</p>
+      </div>
+
+      @if (mensagemSucesso) {
+        <div class="alert alert-success" role="alert">
+          {{ mensagemSucesso }}
+        </div>
+      }
+
+      @if (mensagemErro) {
+        <div class="alert alert-danger" role="alert">
+          {{ mensagemErro }}
+        </div>
+      }
+
+      <form [formGroup]="recuperarSenhaForm" (ngSubmit)="onSubmit()">
+        <div class="form-field">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            [class.is-invalid]="
+              recuperarSenhaForm.controls.email.invalid &&
+              recuperarSenhaForm.controls.email.touched
+            "
+          />
+
+          @if (
+            recuperarSenhaForm.controls.email.hasError('required') &&
+            recuperarSenhaForm.controls.email.touched
+          ) {
+            <small class="field-error">O e-mail é obrigatório.</small>
+          }
+
+          @if (
+            recuperarSenhaForm.controls.email.hasError('email') &&
+            recuperarSenhaForm.controls.email.touched
+          ) {
+            <small class="field-error">Informe um e-mail válido.</small>
+          }
+
+          @if (
+            recuperarSenhaForm.controls.email.hasError('maxlength') &&
+            recuperarSenhaForm.controls.email.touched
+          ) {
+            <small class="field-error">O e-mail deve ter no máximo 150 caracteres.</small>
+          }
+        </div>
+
+        <button type="submit" [disabled]="carregando">
+          @if (carregando) {
+            Enviando...
+          } @else {
+            Enviar instruções
+          }
+        </button>
+      </form>
+
+      <div class="back-link">
+        <a routerLink="/">Voltar para o login</a>
+      </div>
+    </div>
+  </section>
+</div>
