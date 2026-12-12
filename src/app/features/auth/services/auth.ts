@@ -15,6 +15,28 @@ export interface LoginResponse {
   expiresIn: number;
 }
 
+export interface CadastroClienteRequest {
+  nome: string;
+  cpf: string;
+  email: string;
+  senha: string;
+  telefone?: string;
+  dataNascimento?: string;
+}
+
+export interface MensagemResponse {
+  mensagem: string;
+}
+
+export interface RecuperacaoSenhaRequest {
+  email: string;
+}
+
+export interface RedefinirSenhaRequest {
+  token: string;
+  novaSenha: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -41,6 +63,18 @@ export class Auth {
         this.tokenStorage.salvarToken(response.token);
       })
     );
+  }
+
+  cadastrarCliente(request: CadastroClienteRequest): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/cadastro`, request);
+  }
+
+  recuperarSenha(request: RecuperacaoSenhaRequest): Observable<MensagemResponse> {
+    return this.http.post<MensagemResponse>(`${this.apiUrl}/recuperar-senha`, request);
+  }
+
+  redefinirSenha(request: RedefinirSenhaRequest): Observable<MensagemResponse> {
+    return this.http.post<MensagemResponse>(`${this.apiUrl}/redefinir-senha`, request);
   }
 
   logout(): void {

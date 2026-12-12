@@ -23,6 +23,11 @@ export class Login {
   private readonly cdr = inject(ChangeDetectorRef);
 
   mensagemErro = '';
+  mostrarSenha = false;
+
+  alternarVisibilidadeSenha(): void {
+    this.mostrarSenha = !this.mostrarSenha;
+  }
 
   loginForm = new FormGroup({
     email: new FormControl('', [

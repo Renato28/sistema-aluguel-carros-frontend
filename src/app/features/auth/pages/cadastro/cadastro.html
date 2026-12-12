@@ -1,0 +1,169 @@
+
+<div class="cadastro-container">
+  <section class="painel-apresentacao">
+    <div class="marca">
+      <span class="marca-icone">N</span>
+      <span>LOCADORA NOBREGA</span>
+    </div>
+
+    <div class="apresentacao-conteudo">
+      <span class="etiqueta">SEJA BEM-VINDO</span>
+      <h1>Sua próxima viagem começa aqui.</h1>
+      <p>
+        Cadastre-se e descubra uma maneira simples e segura
+        de alugar seu próximo veículo.
+      </p>
+
+      <div class="beneficios">
+        <div>✓ Atendimento personalizado</div>
+        <div>✓ Veículos para cada necessidade</div>
+        <div>✓ Facilidade e segurança</div>
+      </div>
+    </div>
+
+    <div class="painel-rodape">
+      © 2026 Locadora Nobrega. Todos os direitos reservados.
+    </div>
+  </section>
+
+  <section class="painel-formulario">
+    <div class="formulario-conteudo">
+      <div class="cabecalho-formulario">
+        <span class="etiqueta">CRIE SUA CONTA</span>
+        <h2>Cadastre-se</h2>
+        <p>Preencha seus dados para começar.</p>
+      </div>
+
+      @if (mensagemErro) {
+        <div class="alerta alerta-erro" role="alert">
+          {{ mensagemErro }}
+        </div>
+      }
+
+      @if (mensagemSucesso) {
+        <div class="alerta alerta-sucesso" role="status">
+          {{ mensagemSucesso }}
+          <a routerLink="/">Ir para o login</a>
+        </div>
+      }
+
+      <form [formGroup]="cadastroForm" (ngSubmit)="onSubmit()">
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input
+            id="nome"
+            type="text"
+            formControlName="nome"
+            placeholder="Digite seu nome completo"
+            [class.invalido]="cadastroForm.controls.nome.invalid && cadastroForm.controls.nome.touched"
+          />
+
+          @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.hasError('required')) {
+            <small>O nome é obrigatório.</small>
+          }
+
+          @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.hasError('maxlength')) {
+            <small>O nome deve ter no máximo 150 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input
+            id="cpf"
+            type="text"
+            formControlName="cpf"
+            placeholder="Digite os 11 dígitos do CPF"
+            maxlength="11"
+            inputmode="numeric"
+            [class.invalido]="cadastroForm.controls.cpf.invalid && cadastroForm.controls.cpf.touched"
+          />
+
+          @if (cadastroForm.controls.cpf.touched && cadastroForm.controls.cpf.invalid) {
+            <small>Informe um CPF com 11 dígitos numéricos.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="seu@email.com"
+            [class.invalido]="cadastroForm.controls.email.invalid && cadastroForm.controls.email.touched"
+          />
+
+          @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('required')) {
+            <small>O e-mail é obrigatório.</small>
+          }
+
+          @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('email')) {
+            <small>Informe um e-mail válido.</small>
+          }
+
+          @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('maxlength')) {
+            <small>O e-mail deve ter no máximo 150 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input
+            id="senha"
+            type="password"
+            formControlName="senha"
+            placeholder="Mínimo de 8 caracteres"
+            [class.invalido]="cadastroForm.controls.senha.invalid && cadastroForm.controls.senha.touched"
+          />
+
+          @if (cadastroForm.controls.senha.touched && cadastroForm.controls.senha.hasError('required')) {
+            <small>A senha é obrigatória.</small>
+          }
+
+          @if (cadastroForm.controls.senha.touched && (cadastroForm.controls.senha.hasError('minlength') || cadastroForm.controls.senha.hasError('maxlength'))) {
+            <small>A senha deve ter entre 8 e 100 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone <span>(opcional)</span></label>
+          <input
+            id="telefone"
+            type="tel"
+            formControlName="telefone"
+            placeholder="(00) 00000-0000"
+            [class.invalido]="cadastroForm.controls.telefone.invalid && cadastroForm.controls.telefone.touched"
+          />
+
+          @if (cadastroForm.controls.telefone.touched && cadastroForm.controls.telefone.hasError('maxlength')) {
+            <small>O telefone deve ter no máximo 20 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="dataNascimento">Data de nascimento <span>(opcional)</span></label>
+          <input
+            id="dataNascimento"
+            type="date"
+            formControlName="dataNascimento"
+            [max]="dataMaxima"
+          />
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="carregando || mensagemSucesso !== ''"
+        >
+          {{ carregando ? 'Cadastrando...' : 'Criar minha conta' }}
+        </button>
+      </form>
+
+      <p class="rodape-formulario">
+        Já possui uma conta?
+        <a routerLink="/">Fazer login</a>
+      </p>
+    </div>
+  </section>
+</div>

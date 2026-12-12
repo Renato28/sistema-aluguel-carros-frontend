@@ -126,4 +126,71 @@ describe('Auth', () => {
 
     expect(routerMock.navigate).toHaveBeenCalledWith(['/']);
   });
+  it('should register a new Client', () => {
+    const cliente = {
+      nome: 'João da Silva',
+      cpf: '12345678901',
+      email: 'joao@email.com',
+      senha: 'senha123',
+      telefone: '21999999999',
+      dataNascimento: '1995-05-10'
+    };
+
+    service.cadastrarCliente(cliente).subscribe();
+
+    const request = httpMock.expectOne(
+      'http://localhost:8080/api/auth/cadastro'
+    );
+
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(cliente);
+
+    request.flush(null, {
+      status: 201,
+      statusText: 'created'
+    });
+  })
+  it('should request password recovery', () => {
+    const dados = {
+      email: 'joao@email.com'
+    };
+
+    service.recuperarSenha(dados).subscribe(response => {
+      expect(response.mensagem).toBe(
+        'Se o e-mail estiver cadastrado, você receberá as instruções para recuperar a senha.'
+      );
+    });
+
+    const request = httpMock.expectOne(
+      'http://localhost:8080/api/auth/recuperar-senha'
+    );
+
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(dados);
+
+    request.flush({
+      mensagem: 'Se o e-mail estiver cadastrado, você receberá as instruções para recuperar a senha.'
+    });
+  });
+  it('should reset password using recovery token', () => {
+    const dados = {
+      token: 'token-de-recuperacao',
+      novaSenha: 'novasenha123'
+    };
+
+    service.redefinirSenha(dados).subscribe(response => {
+      expect(response.mensagem).toBe('senha redefinida com sucesso');
+    });
+
+    const request = httpMock.expectOne(
+      'http://localhost:8080/api/auth/redefinir-senha'
+    );
+
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(dados);
+
+    request.flush({
+      mensagem: 'senha redefinida com sucesso'
+    });
+  })
 });
