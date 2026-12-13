@@ -1,104 +1,167 @@
 
-<div class="auth-container">
-  <section class="brand-panel">
-    <div class="brand-content">
-      <h1>LOCADORA DE VEÍCULOS NÓBREGA</h1>
-      <span class="brand-line"></span>
+<main class="login">
+  <!-- Painel de apresentação -->
+  <section class="login__hero" aria-label="Apresentação">
+    <header class="brand">
+      <span class="brand__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 13l1.6-4.2A2 2 0 0 1 8.5 7.5h7a2 2 0 0 1 1.9 1.3L19 13" />
+          <path d="M4 13h16v4H4z" />
+          <path d="M6.5 17v1.5M17.5 17v1.5" />
+        </svg>
+      </span>
+      <span class="brand__name">Locadora de Veículos Nobrega</span>
+    </header>
 
-      <h2>Não perca o acesso à sua conta.</h2>
+    <div class="hero">
+      <span class="hero__badge">Aluguel de carros sem burocracia</span>
 
-      <p>
-        Vamos ajudar você a recuperar sua senha e voltar a aproveitar
-        nossos serviços.
+      <h1 class="hero__title">Seu próximo destino começa aqui.</h1>
+
+      <p class="hero__text">
+        Reserve, retire e devolva seu veículo direto pelo app.
+        Acompanhe suas locações, contratos e pagamentos em um só lugar.
       </p>
 
-      <div class="benefits">
-        <div class="benefit-item">
-          <span class="benefit-icon">✓</span>
-          <span>Processo simples e seguro</span>
-        </div>
+      <ul class="hero__features">
+        <li class="feature">
+          <svg class="feature__icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          Reserva em poucos minutos
+        </li>
 
-        <div class="benefit-item">
-          <span class="benefit-icon">✓</span>
-          <span>Link de recuperação enviado por e-mail</span>
-        </div>
+        <li class="feature">
+          <svg class="feature__icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          Retirada sem fila com check-in digital
+        </li>
 
-        <div class="benefit-item">
-          <span class="benefit-icon">✓</span>
-          <span>Recupere seu acesso rapidamente</span>
-        </div>
-      </div>
+        <li class="feature">
+          <svg class="feature__icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+            <rect x="3" y="14" width="4" height="6" rx="1.5" />
+            <rect x="17" y="14" width="4" height="6" rx="1.5" />
+          </svg>
+          Suporte 24 horas na estrada
+        </li>
+      </ul>
     </div>
+
+    <!-- Ilustração do carro -->
+    <svg class="hero__car" viewBox="0 0 580 160" fill="none" aria-hidden="true">
+      <line class="car__ground" x1="0" y1="146" x2="572" y2="146" />
+      <path class="car__body"
+            d="M44 132 L44 108 Q44 92 62 88 L146 76 L208 30 Q222 14 248 14 L388 14
+               Q415 14 432 30 L490 80 L540 88 Q570 94 572 115 L572 132 L476 132
+               A36 36 0 0 0 404 132 L190 132 A36 36 0 0 0 118 132 Z" />
+      <path class="car__window" d="M226 62 L262 30 Q268 26 280 26 L330 26 L330 62 Z" />
+      <path class="car__window" d="M346 26 L400 26 Q410 26 418 34 L452 62 L346 62 Z" />
+      <line class="car__light" x1="516" y1="93" x2="538" y2="93" />
+      <g class="car__wheel">
+        <circle cx="154" cy="124" r="27" />
+        <circle class="car__hub" cx="154" cy="124" r="9" />
+      </g>
+      <g class="car__wheel">
+        <circle cx="440" cy="124" r="27" />
+        <circle class="car__hub" cx="440" cy="124" r="9" />
+      </g>
+    </svg>
   </section>
 
-  <section class="form-panel">
-    <div class="form-content">
-      <div class="form-heading">
-        <h2>Recuperar senha</h2>
-        <p>Informe seu e-mail para receber as instruções de recuperação.</p>
-      </div>
+  <!-- Formulário de recuperação -->
+  <section class="login__panel">
+    <div class="login-card">
 
-      @if (mensagemSucesso) {
-        <div class="alert alert-success" role="alert">
-          {{ mensagemSucesso }}
-        </div>
-      }
+      <a class="back-link" routerLink="/">
+        <svg class="back-link__icon" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+        Voltar para o login
+      </a>
 
-      @if (mensagemErro) {
-        <div class="alert alert-danger" role="alert">
-          {{ mensagemErro }}
-        </div>
-      }
+      <h2 class="login-card__title">Esqueceu sua senha?</h2>
 
-      <form [formGroup]="recuperarSenhaForm" (ngSubmit)="onSubmit()">
-        <div class="form-field">
-          <label for="email">E-mail</label>
+      <p class="login-card__subtitle">
+        Informe o e-mail da sua conta. Enviaremos um link para você criar uma nova senha.
+      </p>
+
+      <form
+        class="form"
+        [formGroup]="recuperarSenhaForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
+
+        @if (mensagemSucesso) {
+          <div class="alert alert-success" role="alert">
+            {{ mensagemSucesso }}
+          </div>
+        }
+
+        @if (mensagemErro) {
+          <div class="alert alert-danger" role="alert">
+            {{ mensagemErro }}
+          </div>
+        }
+
+        <div class="form__group">
+          <label class="form__label" for="email">E-mail</label>
+
           <input
-            id="email"
+            class="form__input"
             type="email"
+            id="email"
             formControlName="email"
-            placeholder="seuemail@exemplo.com"
+            placeholder="voce@email.com"
             autocomplete="email"
-            [class.is-invalid]="
-              recuperarSenhaForm.controls.email.invalid &&
-              recuperarSenhaForm.controls.email.touched
-            "
+            [class.is-invalid]="recuperarSenhaForm.controls.email.invalid && recuperarSenhaForm.controls.email.touched"
           />
 
-          @if (
-            recuperarSenhaForm.controls.email.hasError('required') &&
-            recuperarSenhaForm.controls.email.touched
-          ) {
-            <small class="field-error">O e-mail é obrigatório.</small>
+          @if (recuperarSenhaForm.controls.email.touched && recuperarSenhaForm.controls.email.hasError('required')) {
+            <div class="invalid-feedback">
+              O e-mail é obrigatório.
+            </div>
           }
 
-          @if (
-            recuperarSenhaForm.controls.email.hasError('email') &&
-            recuperarSenhaForm.controls.email.touched
-          ) {
-            <small class="field-error">Informe um e-mail válido.</small>
+          @if (recuperarSenhaForm.controls.email.touched && recuperarSenhaForm.controls.email.hasError('email')) {
+            <div class="invalid-feedback">
+              Informe um e-mail válido.
+            </div>
           }
 
-          @if (
-            recuperarSenhaForm.controls.email.hasError('maxlength') &&
-            recuperarSenhaForm.controls.email.touched
-          ) {
-            <small class="field-error">O e-mail deve ter no máximo 150 caracteres.</small>
+          @if (recuperarSenhaForm.controls.email.touched && recuperarSenhaForm.controls.email.hasError('maxlength')) {
+            <div class="invalid-feedback">
+              O e-mail deve ter no máximo 150 caracteres.
+            </div>
           }
         </div>
 
-        <button type="submit" [disabled]="carregando">
-          @if (carregando) {
-            Enviando...
-          } @else {
-            Enviar instruções
-          }
+        <button
+          class="btn btn--primary"
+          type="submit"
+          [disabled]="carregando"
+        >
+          {{ carregando ? 'Enviando...' : 'Enviar link de redefinição' }}
         </button>
       </form>
 
-      <div class="back-link">
-        <a routerLink="/">Voltar para o login</a>
-      </div>
+      <p class="login-card__legal">
+        Se você não receber o e-mail, verifique também sua caixa de spam.
+      </p>
+
     </div>
   </section>
-</div>
+</main>
