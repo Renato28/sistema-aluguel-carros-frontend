@@ -7,6 +7,8 @@ import { CadastroVeiculo } from './features/veiculos/pages/cadastro-veiculo/cada
 import { ListaVeiculos } from './features/veiculos/pages/lista-veiculos/lista-veiculos';
 import { EdicaoVeiculo } from './features/veiculos/pages/edicao-veiculo/edicao-veiculo';
 import { RecuperarSenha } from './features/auth/pages/recuperar-senha/recuperar-senha';
+import { RedefinirSenha } from './features/auth/pages/redefinir-senha/redefinir-senha';
+import { Cadastro } from './features/auth/pages/cadastro/cadastro';
 
 export const routes: Routes = [
   {
@@ -14,8 +16,16 @@ export const routes: Routes = [
     component: Login
   },
   {
+  path: 'cadastro',
+  component: Cadastro
+  },
+  {
   path: 'recuperar-senha',
   component: RecuperarSenha
+  },
+  {
+  path: 'redefinir-senha',
+  component: RedefinirSenha
   },
   {
     path: 'categorias',
