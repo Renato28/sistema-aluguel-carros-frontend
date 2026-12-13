@@ -1,0 +1,568 @@
+// =====================================================
+// Locadora de Veículos Nobrega — Tela de login
+// =====================================================
+
+@use 'sass:color';
+
+// ---------- Tokens ----------
+$color-dark:        #0f1115;
+$color-dark-line:   #2a2e36;
+$color-light:       #f3f4f6;
+$color-white:       #ffffff;
+$color-accent:      #c8f031;
+$color-text:        #111318;
+$color-text-muted:  #5b616e;
+$color-hero-text:   #b8bcc6;
+$color-border:      #d5d8de;
+$color-window:      #6b7180;
+
+$font-heading: 'Space Grotesk', system-ui, sans-serif;
+$font-body:    'Inter', system-ui, sans-serif;
+
+$radius-sm: 10px;
+$radius-md: 12px;
+$transition: 0.2s ease;
+
+$bp-tablet: 1024px;
+$bp-mobile: 640px;
+
+// ---------- Mixins ----------
+@mixin respond($bp) {
+  @media (max-width: $bp) { @content; }
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba($color-accent, 0.55);
+}
+
+// ---------- Reset ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: $font-body;
+  color: $color-text;
+  background: $color-light;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg {
+  display: block;
+}
+
+// ---------- Layout ----------
+.login {
+  display: grid;
+  grid-template-columns: 51.5% 1fr;
+  min-height: 100vh;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: 1fr;
+  }
+
+  // Painel escuro
+  &__hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 44px 50px 48px;
+    background: $color-dark;
+    color: $color-white;
+    overflow: hidden;
+
+    @include respond($bp-tablet) {
+      padding: 32px 32px 40px;
+    }
+
+    @include respond($bp-mobile) {
+      padding: 24px 20px 32px;
+    }
+  }
+
+  // Painel claro
+  &__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    background: $color-light;
+
+    @include respond($bp-mobile) {
+      padding: 36px 20px 48px;
+    }
+  }
+}
+
+// ---------- Marca ----------
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 41px;
+    height: 41px;
+    border-radius: $radius-sm;
+    background: $color-accent;
+    color: $color-dark;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__name {
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+// ---------- Hero ----------
+.hero {
+  margin-top: 106px;
+  max-width: 540px;
+
+  @include respond($bp-tablet) {
+    margin-top: 48px;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid rgba($color-accent, 0.4);
+    border-radius: 999px;
+    color: $color-accent;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  &__title {
+    margin-top: 22px;
+    font-family: $font-heading;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    margin-top: 20px;
+    color: $color-hero-text;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  &__features {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    list-style: none;
+  }
+
+  &__car {
+    width: 100%;
+    max-width: 572px;
+    margin-top: auto;
+    padding-top: 56px;
+
+    @include respond($bp-tablet) {
+      max-width: 420px;
+      padding-top: 40px;
+    }
+
+    @include respond($bp-mobile) {
+      display: none;
+    }
+  }
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  color: #e6e8ec;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: $color-accent;
+  }
+}
+
+// ---------- Ilustração do carro ----------
+.car {
+  &__ground {
+    stroke: $color-dark-line;
+    stroke-width: 2;
+  }
+
+  &__body {
+    stroke: $color-white;
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  &__window {
+    stroke: $color-window;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+
+  &__light {
+    stroke: $color-accent;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  &__wheel circle {
+    fill: $color-dark;
+    stroke: $color-white;
+    stroke-width: 3;
+  }
+
+  &__wheel &__hub {
+    fill: $color-accent;
+    stroke: none;
+  }
+}
+
+// ---------- Card de login ----------
+.login-card {
+  width: 100%;
+  max-width: 430px;
+
+  &__title {
+    font-family: $font-heading;
+    font-size: 2.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+
+    @include respond($bp-mobile) {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 8px;
+    color: $color-text-muted;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  &__signup {
+    margin-top: 28px;
+    text-align: center;
+    color: #3d424c;
+    font-size: 1rem;
+  }
+
+  &__legal {
+    margin-top: 28px;
+    text-align: center;
+    color: $color-text-muted;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}
+
+// ---------- Formulário ----------
+.form {
+  display: grid;
+  gap: 24px;
+  margin-top: 30px;
+
+  &__group {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  &__label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  &__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-white;
+    color: $color-text;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color $transition, box-shadow $transition;
+
+    &::placeholder {
+      color: #8a8f99;
+    }
+
+    &:hover {
+      border-color: color.adjust($color-border, $lightness: -12%);
+    }
+
+    &:focus {
+      border-color: $color-text;
+      @include focus-ring;
+    }
+  }
+
+  &__password {
+    position: relative;
+
+    .form__input {
+      padding-right: 52px;
+    }
+  }
+
+  &__toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #4a4f59;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background $transition;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background: $color-light;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &[aria-pressed='true'] {
+      color: $color-text;
+    }
+  }
+}
+
+// ---------- Botão ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 55px;
+  border: 0;
+  border-radius: $radius-md;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background $transition, transform $transition;
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    transition: transform $transition;
+  }
+
+  &--primary {
+    background: $color-dark;
+    color: $color-white;
+
+    .btn__icon {
+      color: $color-accent;
+    }
+
+    &:hover {
+      background: color.adjust($color-dark, $lightness: 8%);
+
+      .btn__icon {
+        transform: translateX(3px);
+      }
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
+
+// ---------- Links ----------
+.link {
+  color: $color-text;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: color.adjust($color-text, $lightness: 25%);
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    @include focus-ring;
+  }
+
+  &--strong {
+    font-weight: 700;
+  }
+}
+
+.login-card__legal .link {
+  font-weight: 400;
+}
+
+// =====================================================
+// Tela "Esqueci minha senha"
+// =====================================================
+
+// Link de voltar
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 44px;
+  color: $color-text;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color $transition;
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    transition: transform $transition;
+  }
+
+  &:hover {
+    color: color.adjust($color-text, $lightness: 25%);
+
+    .back-link__icon {
+      transform: translateX(-3px);
+    }
+  }
+
+  &:focus-visible {
+    border-radius: 6px;
+    @include focus-ring;
+  }
+
+  @include respond($bp-mobile) {
+    margin-bottom: 32px;
+  }
+}
+
+
+// =====================================================
+// Tela "Redefinir senha"
+// =====================================================
+
+$color-success: #2f8f4e;
+$color-danger:  #d93636;
+
+// Layout invertido: formulário à esquerda, painel escuro à direita
+.login--reversed {
+  grid-template-columns: 1fr 51.5%;
+
+  @include respond($bp-tablet) {
+    grid-template-columns: 1fr;
+
+    // No mobile o painel escuro continua no topo
+    .login__hero  { order: 1; }
+    .login__panel { order: 2; }
+  }
+}
+
+// Lista de requisitos da senha
+.password-rules {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-left: 8px;
+  list-style: none;
+
+  &__item {
+    position: relative;
+    padding-left: 22px;
+    color: $color-text-muted;
+    font-size: 0.875rem;
+    transition: color $transition;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: currentColor;
+      transform: translateY(-50%);
+      transition: all $transition;
+    }
+
+    // Requisito atendido
+    &.is-valid {
+      color: $color-success;
+
+      &::before {
+        width: 8px;
+        height: 4px;
+        border-radius: 0;
+        background: transparent;
+        border-left: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-70%) rotate(-45deg);
+      }
+    }
+  }
+}
+
+// Erro de validação
+.form__input.is-invalid {
+  border-color: $color-danger;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($color-danger, 0.25);
+  }
+}
+
+.form__error {
+  color: $color-danger;
+  font-size: 0.875rem;
+}
