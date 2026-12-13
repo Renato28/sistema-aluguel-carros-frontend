@@ -1,169 +1,234 @@
 
-<div class="cadastro-container">
-  <section class="painel-apresentacao">
-    <div class="marca">
-      <span class="marca-icone">N</span>
-      <span>LOCADORA NOBREGA</span>
-    </div>
+<main class="signup">
+  <section class="signup__hero" aria-label="Apresentação">
+    <a href="/" class="brand">
+      <span class="brand__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11" />
+          <path d="M4 11h16v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
+          <circle cx="8" cy="17" r="1.6" />
+          <circle cx="16" cy="17" r="1.6" />
+        </svg>
+      </span>
+      <span class="brand__name">Locadora de Veículos Nobrega</span>
+    </a>
 
-    <div class="apresentacao-conteudo">
-      <span class="etiqueta">SEJA BEM-VINDO</span>
-      <h1>Sua próxima viagem começa aqui.</h1>
-      <p>
-        Cadastre-se e descubra uma maneira simples e segura
-        de alugar seu próximo veículo.
+    <div class="hero">
+      <span class="hero__badge">Aluguel de carros sem burocracia</span>
+
+      <h1 class="hero__title">Seu próximo destino começa aqui.</h1>
+
+      <p class="hero__text">
+        Reserve, retire e devolva seu veículo direto pelo sistema.
+        Acompanhe suas locações, contratos e pagamentos em um só lugar.
       </p>
 
-      <div class="beneficios">
-        <div>✓ Atendimento personalizado</div>
-        <div>✓ Veículos para cada necessidade</div>
-        <div>✓ Facilidade e segurança</div>
-      </div>
+      <ul class="hero__features">
+        <li class="hero__feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          Reserva em poucos minutos
+        </li>
+
+        <li class="hero__feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          Segurança em suas informações
+        </li>
+
+        <li class="hero__feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 18v-6a8 8 0 0 1 16 0v6" />
+            <rect x="3" y="15" width="4" height="6" rx="1.5" />
+            <rect x="17" y="15" width="4" height="6" rx="1.5" />
+          </svg>
+          Suporte durante sua locação
+        </li>
+      </ul>
     </div>
 
-    <div class="painel-rodape">
-      © 2026 Locadora Nobrega. Todos os direitos reservados.
+    <div class="hero__car" aria-hidden="true">
+      <svg viewBox="0 0 960 240" fill="none">
+        <path class="car__body"
+              d="M75 198V158Q75 128 110 122L242 98L370 8Q392 2 420 2H690Q736 4 760 30L815 110L885 122Q940 134 940 170V198H773M703 198H303M233 198H75" />
+        <path class="car__window" d="M376 102L456 40Q470 34 488 34H595V102Z" />
+        <path class="car__window" d="M623 34H730Q748 36 760 50L800 102H623Z" />
+        <line class="car__light" x1="852" y1="131" x2="890" y2="131" />
+        <circle class="car__wheel" cx="268" cy="184" r="48" />
+        <circle class="car__hub" cx="268" cy="184" r="16" />
+        <circle class="car__wheel" cx="738" cy="184" r="48" />
+        <circle class="car__hub" cx="738" cy="184" r="16" />
+        <line class="car__ground" x1="0" y1="214" x2="960" y2="214" />
+      </svg>
     </div>
   </section>
 
-  <section class="painel-formulario">
-    <div class="formulario-conteudo">
-      <div class="cabecalho-formulario">
-        <span class="etiqueta">CRIE SUA CONTA</span>
-        <h2>Cadastre-se</h2>
-        <p>Preencha seus dados para começar.</p>
-      </div>
+  <section class="signup__form-area">
+    <form class="form"
+          [formGroup]="cadastroForm"
+          (ngSubmit)="onSubmit()"
+          novalidate>
+
+      <header class="form__header">
+        <h2 class="form__title">Criar sua conta</h2>
+        <p class="form__subtitle">
+          Cadastre-se para reservar veículos e acompanhar suas locações.
+        </p>
+      </header>
+
+      @if (mensagemSucesso) {
+        <div class="alert alert-success" role="alert">
+          {{ mensagemSucesso }}
+        </div>
+      }
 
       @if (mensagemErro) {
-        <div class="alerta alerta-erro" role="alert">
+        <div class="alert alert-danger" role="alert">
           {{ mensagemErro }}
         </div>
       }
 
-      @if (mensagemSucesso) {
-        <div class="alerta alerta-sucesso" role="status">
-          {{ mensagemSucesso }}
-          <a routerLink="/">Ir para o login</a>
-        </div>
-      }
+      <div class="field">
+        <label class="field__label" for="nome">Nome completo</label>
+        <input
+          class="field__input"
+          [class.is-invalid]="cadastroForm.controls.nome.invalid && cadastroForm.controls.nome.touched"
+          type="text"
+          id="nome"
+          formControlName="nome"
+          placeholder="Seu nome completo"
+          autocomplete="name"
+        />
 
-      <form [formGroup]="cadastroForm" (ngSubmit)="onSubmit()">
+        @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.hasError('required')) {
+          <small class="text-danger">Informe seu nome.</small>
+        }
 
-        <div class="campo">
-          <label for="nome">Nome completo</label>
-          <input
-            id="nome"
-            type="text"
-            formControlName="nome"
-            placeholder="Digite seu nome completo"
-            [class.invalido]="cadastroForm.controls.nome.invalid && cadastroForm.controls.nome.touched"
-          />
+        @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.hasError('maxlength')) {
+          <small class="text-danger">O nome deve ter no máximo 150 caracteres.</small>
+        }
+      </div>
 
-          @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.hasError('required')) {
-            <small>O nome é obrigatório.</small>
-          }
+      <div class="field">
+        <label class="field__label" for="cpf">CPF</label>
+        <input
+          class="field__input"
+          [class.is-invalid]="cadastroForm.controls.cpf.invalid && cadastroForm.controls.cpf.touched"
+          type="text"
+          id="cpf"
+          formControlName="cpf"
+          placeholder="Somente números"
+          inputmode="numeric"
+          maxlength="11"
+          autocomplete="off"
+        />
 
-          @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.hasError('maxlength')) {
-            <small>O nome deve ter no máximo 150 caracteres.</small>
-          }
-        </div>
+        @if (cadastroForm.controls.cpf.touched && cadastroForm.controls.cpf.hasError('required')) {
+          <small class="text-danger">Informe seu CPF.</small>
+        }
 
-        <div class="campo">
-          <label for="cpf">CPF</label>
-          <input
-            id="cpf"
-            type="text"
-            formControlName="cpf"
-            placeholder="Digite os 11 dígitos do CPF"
-            maxlength="11"
-            inputmode="numeric"
-            [class.invalido]="cadastroForm.controls.cpf.invalid && cadastroForm.controls.cpf.touched"
-          />
+        @if (cadastroForm.controls.cpf.touched && cadastroForm.controls.cpf.hasError('pattern')) {
+          <small class="text-danger">O CPF deve conter exatamente 11 números.</small>
+        }
+      </div>
 
-          @if (cadastroForm.controls.cpf.touched && cadastroForm.controls.cpf.invalid) {
-            <small>Informe um CPF com 11 dígitos numéricos.</small>
-          }
-        </div>
+      <div class="field">
+        <label class="field__label" for="email">E-mail</label>
+        <input
+          class="field__input"
+          [class.is-invalid]="cadastroForm.controls.email.invalid && cadastroForm.controls.email.touched"
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="voce@email.com"
+          autocomplete="email"
+        />
 
-        <div class="campo">
-          <label for="email">E-mail</label>
-          <input
-            id="email"
-            type="email"
-            formControlName="email"
-            placeholder="seu@email.com"
-            [class.invalido]="cadastroForm.controls.email.invalid && cadastroForm.controls.email.touched"
-          />
+        @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('required')) {
+          <small class="text-danger">Informe seu e-mail.</small>
+        }
 
-          @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('required')) {
-            <small>O e-mail é obrigatório.</small>
-          }
+        @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('email')) {
+          <small class="text-danger">Informe um e-mail válido.</small>
+        }
 
-          @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('email')) {
-            <small>Informe um e-mail válido.</small>
-          }
+        @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('maxlength')) {
+          <small class="text-danger">O e-mail deve ter no máximo 150 caracteres.</small>
+        }
+      </div>
 
-          @if (cadastroForm.controls.email.touched && cadastroForm.controls.email.hasError('maxlength')) {
-            <small>O e-mail deve ter no máximo 150 caracteres.</small>
-          }
-        </div>
+      <div class="field">
+        <label class="field__label" for="telefone">Telefone</label>
+        <input
+          class="field__input"
+          [class.is-invalid]="cadastroForm.controls.telefone.invalid && cadastroForm.controls.telefone.touched"
+          type="tel"
+          id="telefone"
+          formControlName="telefone"
+          placeholder="(00) 00000-0000"
+          autocomplete="tel"
+        />
 
-        <div class="campo">
-          <label for="senha">Senha</label>
-          <input
-            id="senha"
-            type="password"
-            formControlName="senha"
-            placeholder="Mínimo de 8 caracteres"
-            [class.invalido]="cadastroForm.controls.senha.invalid && cadastroForm.controls.senha.touched"
-          />
+        @if (cadastroForm.controls.telefone.touched && cadastroForm.controls.telefone.hasError('maxlength')) {
+          <small class="text-danger">O telefone deve ter no máximo 20 caracteres.</small>
+        }
+      </div>
 
-          @if (cadastroForm.controls.senha.touched && cadastroForm.controls.senha.hasError('required')) {
-            <small>A senha é obrigatória.</small>
-          }
+      <div class="field">
+        <label class="field__label" for="dataNascimento">Data de nascimento</label>
+        <input
+          class="field__input"
+          type="date"
+          id="dataNascimento"
+          formControlName="dataNascimento"
+          [max]="dataMaxima"
+        />
+      </div>
 
-          @if (cadastroForm.controls.senha.touched && (cadastroForm.controls.senha.hasError('minlength') || cadastroForm.controls.senha.hasError('maxlength'))) {
-            <small>A senha deve ter entre 8 e 100 caracteres.</small>
-          }
-        </div>
+      <div class="field">
+        <label class="field__label" for="senha">Senha</label>
+        <input
+          class="field__input"
+          [class.is-invalid]="cadastroForm.controls.senha.invalid && cadastroForm.controls.senha.touched"
+          type="password"
+          id="senha"
+          formControlName="senha"
+          placeholder="Crie uma senha"
+          autocomplete="new-password"
+        />
 
-        <div class="campo">
-          <label for="telefone">Telefone <span>(opcional)</span></label>
-          <input
-            id="telefone"
-            type="tel"
-            formControlName="telefone"
-            placeholder="(00) 00000-0000"
-            [class.invalido]="cadastroForm.controls.telefone.invalid && cadastroForm.controls.telefone.touched"
-          />
+        @if (cadastroForm.controls.senha.touched && cadastroForm.controls.senha.hasError('required')) {
+          <small class="text-danger">Informe uma senha.</small>
+        }
 
-          @if (cadastroForm.controls.telefone.touched && cadastroForm.controls.telefone.hasError('maxlength')) {
-            <small>O telefone deve ter no máximo 20 caracteres.</small>
-          }
-        </div>
+        @if (cadastroForm.controls.senha.touched && cadastroForm.controls.senha.hasError('minlength')) {
+          <small class="text-danger">A senha deve ter pelo menos 8 caracteres.</small>
+        }
 
-        <div class="campo">
-          <label for="dataNascimento">Data de nascimento <span>(opcional)</span></label>
-          <input
-            id="dataNascimento"
-            type="date"
-            formControlName="dataNascimento"
-            [max]="dataMaxima"
-          />
-        </div>
+        @if (cadastroForm.controls.senha.touched && cadastroForm.controls.senha.hasError('maxlength')) {
+          <small class="text-danger">A senha deve ter no máximo 100 caracteres.</small>
+        }
+      </div>
 
-        <button
-          type="submit"
-          [disabled]="carregando || mensagemSucesso !== ''"
-        >
-          {{ carregando ? 'Cadastrando...' : 'Criar minha conta' }}
-        </button>
-      </form>
+      <button type="submit" class="btn-primary" [disabled]="carregando">
+        @if (carregando) {
+          Criando conta...
+        } @else {
+          Criar conta
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        }
+      </button>
 
-      <p class="rodape-formulario">
-        Já possui uma conta?
-        <a routerLink="/">Fazer login</a>
+      <p class="form__footer">
+        Já tem conta? <a href="/">Entrar</a>
       </p>
-    </div>
+    </form>
   </section>
-</div>
+</main>
