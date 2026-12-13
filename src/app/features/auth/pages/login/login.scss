@@ -3,6 +3,9 @@
 // =====================================================
 
 // ---------- Tokens ----------
+
+@use 'sass:color';
+
 $color-dark:        #0f1115;
 $color-dark-line:   #2a2e36;
 $color-light:       #f3f4f6;
@@ -320,7 +323,7 @@ svg {
     }
 
     &:hover {
-      border-color: darken($color-border, 12%);
+      border-color: color.adjust($color-border, $lightness: -12%);
     }
 
     &:focus {
@@ -403,7 +406,7 @@ svg {
     }
 
     &:hover {
-      background: lighten($color-dark, 8%);
+      background: color.adjust($color-dark, $lightness: 8%);
 
       .btn__icon {
         transform: translateX(3px);
@@ -428,7 +431,7 @@ svg {
   text-underline-offset: 2px;
 
   &:hover {
-    color: lighten($color-text, 25%);
+    color: color.adjust($color-text, $lightness: 25%);
   }
 
   &:focus-visible {

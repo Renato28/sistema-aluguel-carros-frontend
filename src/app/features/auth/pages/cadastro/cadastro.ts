@@ -5,13 +5,13 @@ import {
     ReactiveFormsModule,
     Validators
 } from '@angular/forms'
-import { Router, RouterLink } from "@angular/router";
+import { Router } from "@angular/router";
 import { Auth } from "../../services/auth";
 
 @Component({
     selector: 'app-cadastro',
     standalone: true,
-    imports: [ReactiveFormsModule, RouterLink],
+    imports: [ReactiveFormsModule],
     templateUrl: './cadastro.html',
     styleUrl: './cadastro.scss'
 })

@@ -1,50 +1,62 @@
 
 import { Routes } from '@angular/router';
-import { Login } from './features/auth/pages/login/login';
 import { ListaCategorias } from './features/categorias/pages/lista-categorias/lista-categorias';
 import { authGuard } from './core/guards/auth-guard';
 import { CadastroVeiculo } from './features/veiculos/pages/cadastro-veiculo/cadastro-veiculo';
 import { ListaVeiculos } from './features/veiculos/pages/lista-veiculos/lista-veiculos';
 import { EdicaoVeiculo } from './features/veiculos/pages/edicao-veiculo/edicao-veiculo';
-import { RecuperarSenha } from './features/auth/pages/recuperar-senha/recuperar-senha';
-import { RedefinirSenha } from './features/auth/pages/redefinir-senha/redefinir-senha';
-import { Cadastro } from './features/auth/pages/cadastro/cadastro';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Login
+    loadComponent: () =>
+      import('./features/auth/pages/login/login')
+        .then(m => m.Login)
   },
   {
-  path: 'cadastro',
-  component: Cadastro
+    path: 'cadastro',
+    loadComponent: () =>
+      import('./features/auth/pages/cadastro/cadastro')
+        .then(m => m.Cadastro)
   },
   {
-  path: 'recuperar-senha',
-  component: RecuperarSenha
+    path: 'recuperar-senha',
+    loadComponent: () =>
+      import('./features/auth/pages/recuperar-senha/recuperar-senha')
+        .then(m => m.RecuperarSenha)
   },
   {
-  path: 'redefinir-senha',
-  component: RedefinirSenha
+    path: 'redefinir-senha',
+    loadComponent: () =>
+      import('./features/auth/pages/redefinir-senha/redefinir-senha')
+        .then(m => m.RedefinirSenha)
   },
   {
     path: 'categorias',
-    component: ListaCategorias,
-    canActivate: [authGuard]
-  },
-  {
+    loadComponent: () =>
+      import('./features/categorias/pages/lista-categorias/lista-categorias')
+        .then(m => m.ListaCategorias),
+        canActivate: [authGuard]
+},
+{
     path: 'veiculos/novo',
-    component: CadastroVeiculo,
-    canActivate: [authGuard]
-  },
-  {
+    loadComponent: () =>
+      import('./features/veiculos/pages/cadastro-veiculo/cadastro-veiculo')
+        .then(m => m.CadastroVeiculo),
+        canActivate: [authGuard]
+},
+{
     path: 'veiculos/editar/:id',
-    component: EdicaoVeiculo,
-    canActivate: [authGuard]
-  },
-  {
+    loadComponent: () =>
+      import('./features/veiculos/pages/edicao-veiculo/edicao-veiculo')
+        .then(m => m.EdicaoVeiculo),
+        canActivate: [authGuard]
+},
+{
     path: 'veiculos',
-    component: ListaVeiculos,
-    canActivate: [authGuard]
-  },
-];
+    loadComponent: () =>
+      import('./features/veiculos/pages/lista-veiculos/lista-veiculos')
+        .then(m => m.ListaVeiculos),
+        canActivate: [authGuard]
+}
+]

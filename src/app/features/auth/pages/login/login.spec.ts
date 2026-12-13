@@ -1,20 +1,17 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { Login } from './login';
 import { Auth } from '../../services/auth';
 
 describe('Login', () => {
   let component: Login;
   let fixture: ComponentFixture<Login>;
+  let router: Router;
 
   let authService: {
     login: ReturnType<typeof vi.fn>;
-  };
-
-  let router: {
-    navigate: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -22,20 +19,19 @@ describe('Login', () => {
       login: vi.fn()
     };
 
-    router = {
-      navigate: vi.fn()
-    };
-
     await TestBed.configureTestingModule({
       imports: [Login],
       providers: [
-        { provide: Auth, useValue: authService },
-        { provide: Router, useValue: router }
+        provideRouter([]),
+        { provide: Auth, useValue: authService }
       ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
+
+    router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate');
 
     await fixture.whenStable();
   });

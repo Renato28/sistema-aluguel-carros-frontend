@@ -3,6 +3,8 @@
 // =====================================================
 
 // ---------- Variáveis ----------
+@use 'sass:color';
+
 $color-dark: #0f1218;
 $color-dark-soft: #1c212b;
 $color-lime: #c8f135;
@@ -323,7 +325,7 @@ ul {
     }
 
     &:hover {
-      border-color: darken($color-border, 12%);
+      border-color: color.adjust($color-border, $lightness: -12%);
     }
 
     &:focus {
@@ -397,7 +399,7 @@ ul {
     }
 
     &.is-valid {
-      color: darken($color-lime, 28%);
+      color: color.adjust($color-lime, $lightness: -28%);
 
       &::before {
         width: 6px;
@@ -496,7 +498,7 @@ ul {
   }
 
   &:hover {
-    background: lighten($color-dark, 8%);
+    background: color.adjust($color-dark, $lightness: 8%);
 
     svg {
       transform: translateX(3px);

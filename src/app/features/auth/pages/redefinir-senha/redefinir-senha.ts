@@ -9,7 +9,7 @@ import {
   ValidatorFn,
   Validators
 } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Auth } from '../../services/auth';
 
 const senhasIguaisValidator: ValidatorFn = (
@@ -28,7 +28,7 @@ const senhasIguaisValidator: ValidatorFn = (
 @Component({
   selector: 'app-redefinir-senha',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './redefinir-senha.html',
   styleUrl: './redefinir-senha.scss'
 })
