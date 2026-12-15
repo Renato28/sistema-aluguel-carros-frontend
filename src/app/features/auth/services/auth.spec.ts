@@ -53,6 +53,9 @@ describe('Auth', () => {
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
+  it('should initialize authentication as false when there is no token', () => {
+  expect(service.autenticado()).toBe(false);
+  });
   it('should remove previous token before login', () => {
   const login$ = service.login({
     email: 'usuario@email.com',
@@ -94,6 +97,24 @@ describe('Auth', () => {
   expect(tokenStorageMock.salvarToken)
     .toHaveBeenCalledWith('novo-token');
   });
+  it('should update authentication to true after successful login', () => {
+  service.login({
+    email: 'usuario@email.com',
+    senha: '123456'
+  }).subscribe();
+
+  const request = httpMock.expectOne(
+    'http://localhost:8080/api/auth/login'
+  );
+
+  request.flush({
+    token: 'novo-token',
+    tipo: 'Bearer',
+    expiresIn: 3600000
+  });
+
+  expect(service.autenticado()).toBe(true);
+  });
 
   it('should not save token when login fails', () => {
   service.login({
@@ -119,6 +140,11 @@ describe('Auth', () => {
     service.logout();
 
     expect(tokenStorageMock.removerToken).toHaveBeenCalled();
+  });
+  it('should update authentication to false when logging out', () => {
+  service.logout();
+
+  expect(service.autenticado()).toBe(false);
   });
 
   it('should redirect to login when logging out', () => {

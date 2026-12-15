@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { TokenStorage } from './token-storage';
@@ -44,15 +44,23 @@ export class Auth {
 
   private readonly apiUrl = 'http://localhost:8080/api/auth';
 
+  private readonly tokenStorage = inject(TokenStorage);
+
+  private readonly autenticadoSignal = signal(
+  !!this.tokenStorage.obterToken()
+  );
+
+  readonly autenticado = this.autenticadoSignal.asReadonly();
+
   constructor(
     private http: HttpClient,
-    private tokenStorage: TokenStorage,
-    private router: Router
+    private router: Router,
   ) {}
 
   login(request: LoginRequest): Observable<LoginResponse> {
 
     this.tokenStorage.removerToken();
+    this.autenticadoSignal.set(false);
 
     return this.http.post<LoginResponse>(
 
@@ -61,6 +69,7 @@ export class Auth {
     ).pipe(
       tap(response => {
         this.tokenStorage.salvarToken(response.token);
+        this.autenticadoSignal.set(true);
       })
     );
   }
@@ -79,6 +88,7 @@ export class Auth {
 
   logout(): void {
     this.tokenStorage.removerToken();
+    this.autenticadoSignal.set(false);
     this.router.navigate(['/']);
   }
 }

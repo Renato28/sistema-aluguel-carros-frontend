@@ -5,7 +5,6 @@ import {
   RouterLinkActive
 } from '@angular/router';
 import { Auth } from './features/auth/services/auth';
-import { TokenStorage } from './features/auth/services/token-storage';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
@@ -15,15 +14,12 @@ import { TokenStorage } from './features/auth/services/token-storage';
 })
 export class App {
   protected readonly title = signal('sistema-aluguel-carros-frontend');
-  private readonly tokenStorage = inject(TokenStorage);
 
-  constructor(private auth: Auth) {}
+  private readonly auth = inject(Auth);
 
   logout(): void {
     this.auth.logout();
   }
 
-  get autenticado(): boolean {
-    return !!this.tokenStorage.obterToken();
-  }
+  protected readonly autenticado = this.auth.autenticado;
 }
