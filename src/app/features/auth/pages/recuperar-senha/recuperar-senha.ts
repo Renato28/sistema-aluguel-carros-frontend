@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { Auth } from "../../services/auth";
@@ -11,7 +11,9 @@ import { Auth } from "../../services/auth";
     styleUrl: './recuperar-senha.scss'
 })
 export class RecuperarSenha {
+
     private readonly authService = inject(Auth);
+    private readonly cdr = inject(ChangeDetectorRef);
 
     mensagemErro = '';
     mensagemSucesso = '';
@@ -37,11 +39,13 @@ export class RecuperarSenha {
             next: (response) => {
                 this.carregando = false;
                 this.mensagemSucesso = response.mensagem;
+                this.cdr.markForCheck();
             },
             error: (error) => {
                 console.error('Erro ao solicitar recuperação de senha', error);
                 this.carregando = false;
                 this.mensagemErro = 'Não foi possível solicitar a recuperação de senha. Tente novamente.';
+                this.cdr.markForCheck();
             }
         });
 
